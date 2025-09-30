@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matemática no Oriente Médio — Interativo</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#f59e0b; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071028 0%, #071428 50%, #081827 100%);color:#e6eef8}
+    header{padding:28px 20px;display:flex;align-items:center;gap:18px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#1e293b, #0ea5a4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#052;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .logo span{color:white}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+    nav{margin-left:auto}
+    .container{max-width:1100px;margin:18px auto;padding:18px}
+
+    .grid{display:grid;grid-template-columns: 1fr 380px;gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .intro h2{margin-top:0}
+
+    .timeline{display:flex;flex-direction:column;gap:12px}
+    .epoch{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px}
+    .epoch .body{flex:1}
+    .epoch h3{margin:0;font-size:16px}
+    .epoch p{margin:6px 0;color:var(--muted);font-size:14px}
+
+    .interactive{display:flex;flex-direction:column;gap:12px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:#072;cursor:pointer;font-weight:700;text-decoration:none}
+    .mutebtn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* quiz */
+    .quiz .question{font-weight:700}
+    .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .choice{background:var(--glass);padding:10px;border-radius:10px;cursor:pointer}
+    .choice.correct{outline:3px solid rgba(34,197,94,0.18)}
+    .choice.wrong{outline:3px solid rgba(239,68,68,0.12)}
+
+    /* timeline gallery */
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .tile{background:var(--glass-2);border-radius:10px;padding:12px;font-size:14px}
+
+    /* right column */
+    .spotlight{position:sticky;top:28px}
+    .search{display:flex;gap:8px}
+    input[type=search]{flex:1;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.03);color:inherit}
+
+    footer{margin-top:18px;padding:14px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.spotlight{position:relative;top:0}}
+
+    /* small helpers */
+    .small{font-size:13px;color:var(--muted)}
+    .kbd{background:#031024;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* credit */
+    .credit{font-size:12px;color:var(--muted);margin-top:10px}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo"><span>م</span></div>
+      <div>
+        <h1>Matemática no Oriente Médio</h1>
+        <p class="lead">História, descobertas e exercícios interativos da região que moldou grande parte da matemática moderna.</p>
+      </div>
+    </div>
+    <nav>
+      <a class="btn" id="btnQuiz">Quiz</a>
+      <a class="btn mutebtn" id="btnTimeline">Linha do Tempo</a>
+    </nav>
+  </header>
+
+  <main class="container grid">
+    <section class="card intro" aria-labelledby="introTitle">
+      <h2 id="introTitle">Visão geral</h2>
+      <p>O Oriente Médio (especialmente durante a Idade de Ouro Islâmica, entre os séculos VIII e XIV) foi berço de importantes avanços matemáticos: álgebra, notação numérica, trigonometria esférica, algoritmos e a preservação e tradução de obras antigas. Use as seções ao lado para explorar e testar seu conhecimento.</p>
+
+      <div class="interactive">
+        <div class="card" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), var(--card));">
+          <h3>Ferramenta rápida — Calculadora de Algoritmos</h3>
+          <p class="small">Exemplo: calcule o valor de uma expressão polinomial (útil para entender como algoritmos avaliam funções).</p>
+          <label class="small">Polinômio (ex: 2x^2 + 3x + 1)</label>
+          <input id="polyInput" placeholder="2x^2+3x+1" style="width:100%;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit;margin-top:6px">
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="polyX" placeholder="valor de x" style="padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:inherit;width:120px">
+            <button class="btn" id="evalPoly">Calcular</button>
+          </div>
+          <p id="polyResult" class="small" style="margin-top:8px"></p>
+        </div>
+
+        <div class="card quiz" id="quizCard">
+          <h3>Quiz Interativo</h3>
+          <div id="quizArea">
+            <!-- perguntas carregadas por JS -->
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3>Principais nomes</h3>
+        <div class="gallery">
+          <div class="tile"><strong>Al-Khwarizmi</strong><div class="small">Pai do algoritmo e autor de obras fundamentais em álgebra.</div></div>
+          <div class="tile"><strong>Omar Khayyam</strong><div class="small">Contribuições em álgebra e soluções geométricas de equações cúbicas.</div></div>
+          <div class="tile"><strong>Al-Biruni</strong><div class="small">Trabalhou com trigonometria e métodos de medição geográfica.</div></div>
+          <div class="tile"><strong>Thabit ibn Qurra</strong><div class="small">Trabalhos em teoria dos números e tradução de textos gregos.</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Atividade prática (Rápida)</h3>
+        <p class="small">Clique em "Linha do Tempo" para ver eventos. Experimente também o quiz e a calculadora de polinômios. Você pode usar <span class="kbd">Ctrl+S</span> para salvar esta página localmente.</p>
+      </div>
+
+    </section>
+
+    <aside class="spotlight">
+      <div class="card">
+        <h3>Linha do Tempo — Destaques</h3>
+        <div class="timeline" id="timeline">
+          <!-- timeline populada por JS -->
+        </div>
+        <div class="credit">Clique em um item para ver mais detalhes.</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Busque um termo</h3>
+        <div class="search">
+          <input type="search" id="searchBox" placeholder="ex: álgebra, algoritmo, Al-Khwarizmi">
+          <button class="btn mutebtn" id="searchBtn">Buscar</button>
+        </div>
+        <div id="searchResult" class="small" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Fonte de inspiração</h3>
+        <p class="small">Use este site em apresentações ou para iniciar projetos. Adapte conteúdos para exercícios de programação, história e matemática.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Desenvolvido como ferramenta educativa • Personalize o conteúdo e as perguntas para sua turma.
+  </footer>
+
+  <script>
+    // --- Timeline data ---
+    const timelineData = [
+      {year: 'séculos III–VII', title: 'Tradições pré-islâmicas e tradução', text: 'Textos gregos e indianos chegam via rotas comerciais; traduções começam no mundo persa e sírio.'},
+      {year: 'século IX', title: 'Al-Khwarizmi', text: 'Escreve "Al-Kitab al-mukhtasar fi hisab al-jabr wa al-muqabala" — obra que sistematiza métodos de resolução de equações. Introduz o termo álgebra.'},
+      {year: 'séculos X–XI', title: 'Desenvolvimentos em trigonometria', text: 'Centros de estudo aprimoram tabelas trigonométricas e trigonometria esférica para astronomia e navegação.'},
+      {year: 'século XI–XII', title: 'Thabit e Al-Biruni', text: 'Trabalhos em teoria dos números, traduções e medidas geodésicas expandem a aplicação da matemática.'},
+      {year: 'século XII', title: 'Transmissão aos europeus', text: 'Obras traduzidas para latim influenciam o renascimento do conhecimento matemático na Europa.'}
+    ];
+
+    const timelineEl = document.getElementById('timeline');
+    timelineData.forEach((item,idx)=>{
+      const ep = document.createElement('div'); ep.className='epoch';
+      ep.innerHTML = `<div class="dot" aria-hidden></div><div class="body"><h3>${item.title} <span class="small">(${item.year})</span></h3><p id="t-${idx}" class="small">${item.text.slice(0,120)}... <a href="#" data-idx="${idx}">ver mais</a></p></div>`;
+      timelineEl.appendChild(ep);
+    });
+
+    // modal-like expand
+    timelineEl.addEventListener('click', e=>{
+      if(e.target.dataset.idx){
+        e.preventDefault(); const i= +e.target.dataset.idx; const d=timelineData[i];
+        alert(`${d.title} (${d.year})\n\n${d.text}`);
+      }
+    });
+
+    // --- Simple polynomial evaluator ---
+    function evalPolyString(str,x){
+      // sanitize: allow digits, x, ^, +, -, * and spaces
+      str = str.replace(/[^0-9xX\^\+\-\* \/\.()]/g,'');
+      // replace X with x
+      str = str.replace(/X/g,'x');
+      // transform terms like 2x^2 into 2*Math.pow(x,2)
+      str = str.replace(/(\d*)x\^(\d+)/g, (m,p1,p2)=>{const coeff=p1||'1'; return `(${coeff}*Math.pow(${x},${p2}))`;});
+      // terms like 3x -> 3* x
+      str = str.replace(/(\d+)x(?![\^\d])/g,(m,p1)=>`(${p1}*${x})`);
+      try{ return Function('x','return '+str)(x);}catch(e){throw new Error('Expressão inválida');}
+    }
+
+    document.getElementById('evalPoly').addEventListener('click',()=>{
+      const expr=document.getElementById('polyInput').value.trim();
+      const xv=document.getElementById('polyX').value.trim();
+      const out=document.getElementById('polyResult');
+      if(!expr||!xv){out.textContent='Preencha a expressão e o valor de x.';return}
+      const xNum = Number(xv);
+      if(Number.isNaN(xNum)){out.textContent='Valor de x inválido.';return}
+      try{ const val = evalPolyString(expr,xNum); out.textContent = `Resultado: ${val}` }catch(e){out.textContent = 'Erro ao calcular: expressão inválida.'}
+    });
+
+    // --- Quiz ---
+    const quizQuestions = [
+      {q:'Quem é frequentemente chamado de "pai do algoritmo"?', choices:['Al-Khwarizmi','Al-Biruni','Euclides','Omar Khayyam'], a:0, hint:'Seu nome deu origem à palavra "algoritmo".'},
+      {q:'Qual invenção numérica foi popularizada na região e facilitou cálculos?', choices:['Álgebra moderna','Sistema decimal e notação indo-arábica','Cálculo','Notação científica'], a:1, hint:'Vem da Índia e foi amplamente adotada pelos matemáticos árabes.'},
+      {q:'Qual campo matemático foi fortemente desenvolvido para apoiar astronomia e navegação?', choices:['Estatística','Trigonometria','Topologia','Probabilidade'], a:1, hint:'Tabelas e fórmulas para ângulos e esferas.'}
+    ];
+
+    function renderQuiz(){
+      const area=document.getElementById('quizArea'); area.innerHTML='';
+      quizQuestions.forEach((qq,idx)=>{
+        const box=document.createElement('div'); box.style.marginBottom='10px';
+        box.innerHTML = `<div class="question">${idx+1}. ${qq.q}</div><div class="choices" id="c-${idx}"></div><div class="small" id="hint-${idx}"></div>`;
+        area.appendChild(box);
+        const choicesEl=document.getElementById(`c-${idx}`);
+        qq.choices.forEach((ch,i)=>{
+          const chEl = document.createElement('div'); chEl.className='choice'; chEl.tabIndex=0; chEl.textContent=ch; chEl.dataset.q=idx; chEl.dataset.i=i;
+          chEl.addEventListener('click', onChoice);
+          chEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter') onChoice.call(chEl,e); });
+          choicesEl.appendChild(chEl);
+        });
+      });
+    }
+    function onChoice(e){
+      const q = +this.dataset.q; const i = +this.dataset.i; const correct = quizQuestions[q].a;
+      const container = document.getElementById(`c-${q}`);
+      Array.from(container.children).forEach(ch=>{ ch.classList.remove('correct','wrong'); ch.style.pointerEvents='none'; });
+      const chosen = container.children[i];
+      if(i===correct){ chosen.classList.add('correct'); document.getElementById(`hint-${q}`).textContent='Correto!'; }
+      else { chosen.classList.add('wrong'); document.getElementById(`hint-${q}`).textContent=`Errado — dica: ${quizQuestions[q].hint}` }
+    }
+    renderQuiz();
+
+    // navigation buttons
+    document.getElementById('btnQuiz').addEventListener('click',()=>{
+      window.scrollTo({top:document.querySelector('.quiz').offsetTop-40, behavior:'smooth'});
+    });
+    document.getElementById('btnTimeline').addEventListener('click',()=>{ window.scrollTo({top:document.querySelector('#timeline').offsetTop-100,behavior:'smooth'}); });
+
+    // --- Search ---
+    const searchIndex = {
+      'álgebra':'Al-Khwarizmi e o desenvolvimento da álgebra. Ex.: resolução sistemática de equações lineares e quadráticas.',
+      'algoritmo':'Termo popularizado pela transliteração do nome de Al-Khwarizmi; importância em aritmética computacional.',
+      'al-khwarizmi':'Al-Khwarizmi: estudioso do século IX, autor de textos fundamentais em álgebra.',
+      'trigonometria':'Trigonometria esférica e tabelas angulares para astronomia e navegação.'
+    };
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q=document.getElementById('searchBox').value.toLowerCase().trim();
+      const out=document.getElementById('searchResult'); out.textContent='';
+      if(!q){out.textContent='Digite um termo para buscar.';return}
+      const keys = Object.keys(searchIndex); const found = keys.find(k=>k.includes(q)||q.includes(k));
+      if(found) out.textContent = searchIndex[found]; else out.textContent='Nenhum resultado direto. Tente termos como "álgebra", "algoritmo" ou nomes de autores.';
+    });
+
+    // Accessibility: focus outline for keyboard users
+    document.addEventListener('keyup', (e)=>{ if(e.key==='Tab') document.body.style.outline='none' });
+
+    // small safety: prevent accidental form submission
+    window.addEventListener('keydown', e=>{ if(e.key==='Enter' && (document.activeElement.tagName==='INPUT')) e.preventDefault(); });
+
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
